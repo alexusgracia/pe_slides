@@ -27,6 +27,12 @@
     }%
 }
 
+% Enllaç clicable discret per a referències i recursos
+\newcommand{\reflink}[2]{\href{#1}{\textcolor{upc_blue}{\textbf{[#2]}}}}
+
+% Marc fi uniforme per a captures de pantalla
+\newcommand{\emmarcat}[1]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.35pt}\fcolorbox{gray!45}{white}{#1}}}
+
 % --- Dades de la presentació ---
 \title[Presentacions]{Com fer presentacions}
 \subtitle{De forma informal amb finalitats formals}
@@ -577,17 +583,17 @@
     \centering
     {\Large Fer llista de les coses que volem que el públic recordi}\\[0.45cm]
     \begin{columns}[c]
-        \begin{column}{0.32\textwidth}
+        \begin{column}{0.318\textwidth}
             \centering
-            \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{images/impro/image31.png}
+            \emmarcat{\includegraphics[width=\dimexpr\textwidth-0.7pt\relax]{images/impro/image31_eq.png}}
         \end{column}
-        \begin{column}{0.32\textwidth}
+        \begin{column}{0.318\textwidth}
             \centering
-            \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{images/impro/image32.png}
+            \emmarcat{\includegraphics[width=\dimexpr\textwidth-0.7pt\relax]{images/impro/image32_eq.png}}
         \end{column}
-        \begin{column}{0.32\textwidth}
+        \begin{column}{0.318\textwidth}
             \centering
-            \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{images/impro/image33.png}
+            \emmarcat{\includegraphics[width=\dimexpr\textwidth-0.7pt\relax]{images/impro/image33_eq.png}}
         \end{column}
     \end{columns}
 \end{frame}
@@ -640,10 +646,17 @@
 \end{frame}
 
 \begin{frame}{Pausa de 10 segons}
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[bg_fosca] (current page.south west) ++(2.0cm,0) rectangle ([yshift=-\headheight]current page.north east);
+    \end{tikzpicture}
     \vfill
     \begin{center}
-        {\Huge\bfseries PAUSA DE 10 SEGONS}\\[0.5cm]
-        \includegraphics[height=0.56\textheight]{images/impro/image39.png}
+        {\color{white}\Huge\bfseries PAUSA DE 10 SEGONS}\\[0.55cm]
+        \begin{tikzpicture}
+            \draw[white, line width=5.5pt] (0,0) circle (1.95cm);
+            \fill[white, rounded corners=3.5pt] (-0.62cm,-0.95cm) rectangle (-0.20cm,0.95cm);
+            \fill[white, rounded corners=3.5pt] (0.20cm,-0.95cm) rectangle (0.62cm,0.95cm);
+        \end{tikzpicture}
     \end{center}
     \vfill
 \end{frame}
@@ -682,43 +695,43 @@
             \only<1>{%
                 \begin{block}{Adaptabilitat i resposta a l'imprevist}
                     \normalsize
-                    A l'escenari d'impro no hi ha guió i cada intervenció obliga a reaccionar en una fracció de segon. Aquest entrenament t'acostuma a canviar de direcció amb naturalitat, la qual cosa és molt útil quan un projecte pivota, un \textit{stakeholder} demana un gir inesperat o apareix un problema d'última hora.
+                    A l'escenari d'impro \textbf{no hi ha guió} i cada intervenció obliga a \textbf{reaccionar en una fracció de segon}. Aquest entrenament t'acostuma a \textbf{canviar de direcció amb naturalitat}, la qual cosa és molt útil quan un projecte pivota, un \textit{stakeholder} demana un gir inesperat o apareix un problema d'última hora.
                 \end{block}
             }%
             \only<2>{%
                 \begin{block}{Escolta activa i «Sí, i…»}
                     \normalsize
-                    Perquè l'escena funcioni, has d'escoltar de veritat el que diuen les companyes i companys i construir-hi a sobre («sí, i…»). Aquest hàbit traslladat a l'empresa millora reunions, entrevistes i negociacions, perquè captes matisos i mostres que valores l'aportació de l'altre.
+                    Perquè l'escena funcioni, has d'\textbf{escoltar de veritat} el que diuen les companyes i companys i \textbf{construir-hi a sobre («sí, i…»)}. Aquest hàbit traslladat a l'empresa millora reunions, entrevistes i negociacions, perquè \textbf{captes matisos} i mostres que valores l'aportació de l'altre.
                 \end{block}
             }%
             \only<3>{%
                 \begin{block}{Creativitat i desbloqueig d'idees}
                     \normalsize
-                    La creació espontània trenca patrons mentals. En els jocs d'impro, propostes esbojarrades es converteixen en històries plausibles. Això fomenta una mentalitat oberta que facilita generar solucions innovadores o enfocaments fora del comú en sessions de \textit{brainstorming}.
+                    La creació espontània \textbf{trenca patrons mentals}. En els jocs d'impro, propostes esbojarrades es converteixen en històries plausibles. Això fomenta una \textbf{mentalitat oberta} que facilita generar \textbf{solucions innovadores} o enfocaments fora del comú en sessions de \textit{brainstorming}.
                 \end{block}
             }%
             \only<4>{%
                 \begin{block}{Comunicació clara i presència escènica}
                     \normalsize
-                    Practicar projecció de veu, llenguatge corporal i ritme narratiu t'ajuda a transmetre missatges amb convicció. Tant si presentes un projecte a l'equip directiu com si defenses una idea davant de \textit{stakeholders}, mostraràs seguretat i captaràs millor l'atenció.
+                    Practicar \textbf{projecció de veu, llenguatge corporal i ritme narratiu} t'ajuda a transmetre missatges amb convicció. Tant si presentes un projecte a l'equip directiu com si defenses una idea davant de \textit{stakeholders}, \textbf{mostraràs seguretat} i \textbf{captaràs millor l'atenció}.
                 \end{block}
             }%
             \only<5>{%
                 \begin{block}{Treball en equip i confiança mútua}
                     \normalsize
-                    A la improvisació, ningú «guanya» individualment. Cal cooperar i, sovint, cedir protagonisme perquè la història avanci. Aquesta dinàmica reforça la cohesió d'equip, afavoreix la delegació i crea un ambient on tothom se sent escoltat.
+                    A la improvisació, \textbf{ningú «guanya» individualment}. Cal \textbf{cooperar} i, sovint, \textbf{cedir protagonisme} perquè la història avanci. Aquesta dinàmica reforça la \textbf{cohesió d'equip}, afavoreix la delegació i crea un ambient on tothom se sent escoltat.
                 \end{block}
             }%
             \only<6>{%
                 \begin{block}{Gestió de l'estrès i tolerància al fracàs i la frustració}
                     \normalsize
-                    Equivocar-se a l'escenari és part del joc; l'important és reconduir-ho amb humor. Això redueix la por a fer el ridícul, ajuda a manejar la pressió de terminis ajustats i permet encarar errors reals amb calma i solucions creatives.
+                    \textbf{Equivocar-se a l'escenari és part del joc}; l'important és \textbf{reconduir-ho amb humor}. Això redueix la por a fer el ridícul, ajuda a manejar la pressió de terminis ajustats i permet \textbf{encarar errors reals amb calma} i solucions creatives.
                 \end{block}
             }%
             \only<7>{%
                 \begin{block}{Lideratge i confiança personal}
                     \normalsize
-                    Sortir al davant sense text fa créixer l'autoestima i la capacitat de prendre decisions ràpides. Les persones que practiquen la impro tendeixen a liderar converses, motivar equips i inspirar confiança, fins i tot en situacions amb informació incompleta.
+                    Sortir al davant sense text fa créixer l'\textbf{autoestima} i la capacitat de \textbf{prendre decisions ràpides}. Les persones que practiquen la impro tendeixen a \textbf{liderar converses, motivar equips i inspirar confiança}, fins i tot en situacions amb informació incompleta.
                 \end{block}
             }%
         \end{column}
@@ -733,8 +746,55 @@
     \vfill
 \end{frame}
 
+% ===========================================================
+\appendix
+\section[Referències]{Referències i recursos}
+% ===========================================================
+
+\begin{frame}{Referències — Improvisació i escolta activa}
+    \small
+    \begin{itemize}
+        \setlength{\itemsep}{0.42cm}
+        \item \textbf{Perrmann-Graham et al. (2022)} — Seguretat psicològica i cohesió d'equip mitjançant la improvisació. \textit{Int. J. Management Education}, 20(2), 100617. \reflink{https://doi.org/10.1016/j.ijme.2022.100617}{DOI}
+        \item \textbf{Benjamin i Kline (2019)} — Jocs de \textit{«yes, and»} per millorar comunicació, escolta i col·laboració. \textit{JHLSTE}, 24, 130–142. \reflink{https://doi.org/10.1016/j.jhlste.2019.02.002}{DOI}
+        \item \textbf{West (2023)} — Escolta activa, \textit{«sí, i…»} i tancament (\textit{button}) en les interaccions a l'aula. \textit{The Physics Teacher}, 61(4), 246–248. \reflink{https://doi.org/10.1119/5.0076745}{DOI} \reflink{https://arxiv.org/abs/2205.01819}{arXiv}
+        \item \textbf{Dahn, Lee, Enyedy i Danish (2021)} — Improvisació docent i aprenentatge basat en la indagació. \textit{Smart Learning Environments}, 8, 10. \reflink{https://doi.org/10.1186/s40561-021-00156-9}{DOI}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Referències — Equips de projecte i oratòria}
+    \small
+    \begin{itemize}
+        \setlength{\itemsep}{0.36cm}
+        \item \textbf{Coulon, Bourdeau i Hémond (2025)} — \textit{Wing It!}: resiliència d'equips de projecte davant d'imprevistos. \textit{Project Management Journal}, 57(1). \reflink{https://doi.org/10.1177/87569728251347214}{DOI}
+        \item \textbf{Vera i Crossan (2005)} / \textbf{Crossan (1998)} — Improvisació i rendiment innovador en equips. \textit{Organization Science}, 16(3) \reflink{https://doi.org/10.1287/orsc.1050.0126}{DOI} i 9(5) \reflink{https://doi.org/10.1287/orsc.9.5.593}{DOI}
+        \item \textbf{Pečiuliauskienė (2023)} — Claredat comunicativa, motivació i autoconfiança de l'estudiantat. \textit{Cogent Education}, 10(2), 2236463. \reflink{https://doi.org/10.1080/2331186X.2023.2236463}{DOI}
+        \item \textbf{Quinn i Goody (2019)}; \textbf{McWilliam (2024)} — Reducció de l'ansietat de parlar en públic a la universitat. \textit{IJTLHE}, 31(3), 503–511; Tesi doctoral, Bangor Univ. \reflink{https://research.bangor.ac.uk/en/studentTheses/public-speaking-anxiety-past-present-and-future/}{Web}
+        \item \textbf{Duarte, N. (2008)} — \textit{slide:ology: The Art and Science of Creating Great Presentations}. O'Reilly Media.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Recursos i dinàmiques d'improvisació a l'aula}
+    \begin{block}{Comunicació autèntica i connexió amb el públic}
+        \small
+        \begin{itemize}
+            \item \textbf{Alan Alda} — \textit{Improvisation for Communication of Science}: l'autenticitat i l'escolta com a base de les millors exposicions. \reflink{https://youtu.be/j4XgjkXDxss}{YouTube}
+        \end{itemize}
+    \end{block}
+    \vspace{0.25cm}
+    \begin{block}{Jocs i dinàmiques del taller d'improvisació}
+        \small
+        \begin{itemize}
+            \setlength{\itemsep}{0.25cm}
+            \item \textbf{«Hia, zap, mofongo» (\textit{Zip-Zap-Zop})} — Escalfament físic i mental, atenció i pas de torn amb la veu i el gest. \reflink{https://bbbpress.com/2013/01/zip-zap-zop/}{Web}
+            \item \textbf{«Més, menys, una altra» (\textit{Más, menos, otra})} — Adaptació ràpida, canvi de registre i flexibilitat creativa en grup. \reflink{https://www.francomaestrini.com/post/juego-de-impro-mas-menos-otra}{Web}
+            \item \textbf{El joc de l'abecedari} — Escolta activa i construcció col·lectiva encadenant cada intervenció amb la lletra següent. \reflink{https://improwiki.com/es/wiki/el-juego-del-abecedario}{Web}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
 % --- Transparència final ---
-\begin{frame}[plain]
+\begin{frame}[plain,noframenumbering]
     \hspace*{-0.55cm}\parbox[t]{\textwidth}{%
         \titlepage
     }
