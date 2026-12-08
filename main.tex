@@ -33,6 +33,30 @@
 % Marc fi uniforme per a captures de pantalla
 \newcommand{\emmarcat}[1]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.35pt}\fcolorbox{gray!45}{white}{#1}}}
 
+% Campaneta de taulell vectorial (pistola de Txékhov del seminari)
+%   #1: escala, #2: 1 si mostra ones sonores ("DING!"), 0 en repòs
+\newcommand{\campanetatikz}[2]{%
+    \begin{tikzpicture}[scale=#1, baseline=-0.12cm]
+        % Polsador superior
+        \fill[ex_gris] (-0.07,0.30) rectangle (0.07,0.42);
+        \fill[taronja_impro!85!black, rounded corners=0.8pt] (-0.17,0.41) rectangle (0.17,0.48);
+        % Cúpula daurada
+        \fill[taronja_impro!75!yellow, draw=taronja_impro!80!black, line width=0.8pt]
+            (-0.54,-0.18) arc (180:0:0.54 and 0.50) -- cycle;
+        % Brillantor especular
+        \draw[white, line width=1.1pt, line cap=round] (-0.33,0.02) arc (165:115:0.42 and 0.38);
+        % Base fosca
+        \fill[bg_fosca, rounded corners=1pt] (-0.64,-0.28) rectangle (0.64,-0.17);
+        % Ones de so opcionals quan es dispara
+        \ifnum#2=1
+            \draw[bg_vermella, line width=0.9pt, line cap=round] (0.58,0.18) arc (35:-15:0.32);
+            \draw[bg_vermella, line width=0.9pt, line cap=round] (0.72,0.26) arc (35:-15:0.46);
+            \draw[bg_vermella, line width=0.9pt, line cap=round] (-0.58,0.18) arc (145:195:0.32);
+            \draw[bg_vermella, line width=0.9pt, line cap=round] (-0.72,0.26) arc (145:195:0.46);
+        \fi
+    \end{tikzpicture}%
+}
+
 % --- Dades de la presentació ---
 \title[Presentacions]{Com fer presentacions}
 \subtitle{De forma informal amb finalitats formals}
@@ -141,12 +165,28 @@
                 \vspace{0.6cm}
                 \item<2-> \dimstep{3}{\textit{Laurentius de Voltolina}}
                 \vspace{0.6cm}
-                \item<3-> \textit{Liber ethicorum} des Henricus de Allemania (s.\,XIV)
+                \item<3-> \dimstep{4}{\textit{Liber ethicorum} des Henricus de Allemania (s.\,XIV)}
             \end{itemize}
         \end{column}
         \begin{column}{0.55\textwidth}
             \centering
-            \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/impro/classe_bolonya.png}
+            \begin{tikzpicture}
+                \node[anchor=south west, inner sep=0pt] (bol) at (0,0) {%
+                    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/impro/classe_bolonya.png}%
+                };
+                \useasboundingbox (bol.south west) rectangle (bol.north east);
+                \only<4>{%
+                    \begin{scope}[x={(bol.south east)}, y={(bol.north west)}]
+                        \fill[white, fill opacity=0.42, even odd rule]
+                            (0,0) rectangle (1,1)
+                            (0.845,0.34) ellipse [x radius=0.125, y radius=0.195];
+                        \draw[taronja_impro!95!black, line width=2.2pt, dashed]
+                            (0.845,0.34) ellipse [x radius=0.125, y radius=0.195];
+                        \node[fill=taronja_impro!95!black, text=white, font=\scriptsize\bfseries, rounded corners=2pt, inner sep=2.5pt]
+                            at (0.81,0.58) {Què fa aquest?};
+                    \end{scope}
+                }%
+            \end{tikzpicture}
         \end{column}
     \end{columns}
 \end{frame}
@@ -156,36 +196,40 @@
 % ===========================================================
 
 \begin{frame}{1. Quin és l'objectiu d'una presentació?}
-    \only<1>{%
-        \begin{columns}[c]
-            \begin{column}{0.485\textwidth}
-                \centering
-                \includegraphics[width=\textwidth]{images/impro/furius_cartell.png}
-            \end{column}
-            \begin{column}{0.485\textwidth}
-                \centering
-                \includegraphics[width=\textwidth]{images/impro/furius_foto.png}
-            \end{column}
-        \end{columns}
-    }%
-    \only<2>{%
-        \begin{center}
-            \includegraphics[width=0.33\textwidth]{images/impro/furius_cartell.png}%
-            \hspace{0.45cm}%
-            \includegraphics[width=0.33\textwidth]{images/impro/furius_foto.png}
-        \end{center}
-        \vspace{0.15cm}
-        \begin{block}{L'efecte Furius Baco: \textit{misdirection} i incompliment d'expectatives}
-            \small
-            Al \textit{pre-show}, un vídeo fa creure que l'atracció \textbf{s'ha espatllat} i, quan menys t'ho esperes, et llança de cop a 135\,km/h buscant el màxim impacte:
-            \vspace{0.08cm}
-            \begin{itemize}
-                \setlength{\itemsep}{0.08cm}
-                \item \textbf{\textit{Misdirection} i subversió d'expectatives:} desviar l'atenció amb una falsa avaria per trencar el guió que espera el públic.
-                \item \textbf{Transferència de l'excitació} (\textit{excitation transfer}, Zillmann, 1971): la tensió del «problema» s'acumula amb l'acceleració i en multiplica la intensitat.
-            \end{itemize}
-        \end{block}
-    }%
+    \noindent\begin{tikzpicture}
+        \node[inner sep=0pt] (fotos) {%
+            \begin{minipage}{0.99\textwidth}
+                \begin{columns}[c]
+                    \begin{column}{0.485\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{images/impro/furius_cartell.png}
+                    \end{column}
+                    \begin{column}{0.485\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{images/impro/furius_foto.png}
+                    \end{column}
+                \end{columns}
+            \end{minipage}%
+        };
+        \useasboundingbox (fotos.south west) rectangle (fotos.north east);
+        \only<2>{%
+            \fill[white, fill opacity=0.72] (fotos.south west) rectangle (fotos.north east);
+            \node[anchor=center] at (fotos.center) {%
+                \begin{minipage}{0.92\textwidth}
+                    \begin{block}{L'efecte Furius Baco: \textit{misdirection} i subversió d'expectatives}
+                        \small
+                        Al \textit{pre-show}, un vídeo fa creure que l'atracció \textbf{s'ha espatllat} i, quan menys t'ho esperes, et llança de cop a 135\,km/h buscant el màxim impacte:
+                        \vspace{0.08cm}
+                        \begin{itemize}
+                            \setlength{\itemsep}{0.08cm}
+                            \item \textbf{\textit{Misdirection} i violació d'expectatives:} desviar l'atenció amb una falsa avaria per trencar el guió que espera el públic.
+                            \item \textbf{Transferència de l'excitació} (\textit{excitation transfer}, Zillmann, 1971): la tensió del «problema» se suma a l'acceleració i en multiplica la intensitat.
+                        \end{itemize}
+                    \end{block}
+                \end{minipage}%
+            };
+        }%
+    \end{tikzpicture}
 \end{frame}
 
 \begin{frame}[t]{1. Quin és l'objectiu d'una presentació? — Explicar una història}
@@ -219,52 +263,92 @@
 \end{frame}
 
 \begin{frame}[t]{1. Explicar una història — \textit{Foreshadowing} i l'arma de Txékhov}
-    \vspace{0.15cm}
+    \vspace{0.04cm}
     \begin{columns}[T]
         \begin{column}{0.48\textwidth}
-            \visible<1->{%
-                \begin{block}{\textit{Foreshadowing} (anticipació narrativa)}
-                    \small
-                    Recurs literari i cinematogràfic en què l'autor dona \textbf{pistes o indicis subtils} sobre esdeveniments que passaran més endavant a la història.
-                \end{block}
-                \vspace{0.35cm}
-                \begin{center}
-                    \begin{tikzpicture}[
-                        box/.style={draw=citcea_blue!70, fill=citcea_blue!7, rounded corners=3pt, minimum width=1.65cm, minimum height=0.88cm, align=center, font=\scriptsize},
-                        hint/.style={draw=taronja_impro!90!black, fill=taronja_impro!18, rounded corners=3pt, minimum width=1.65cm, minimum height=0.88cm, align=center, font=\scriptsize, line width=0.9pt},
-                        payoff/.style={draw=citcea_blue, fill=citcea_blue!18, rounded corners=3pt, minimum width=1.65cm, minimum height=0.88cm, align=center, font=\scriptsize\bfseries, line width=0.9pt}
-                    ]
-                        \node[hint] (a) at (0,0) {\textbf{Inici}\\Pista subtil};
-                        \node[box] (b) at (2.05,0) {\textbf{Cos}\\Recorregut};
-                        \node[payoff] (c) at (4.10,0) {\textbf{Final}\\Desenllaç};
-                        \draw[-{Latex[length=1.8mm]}, thick, gray] (a.east) -- (b.west);
-                        \draw[-{Latex[length=1.8mm]}, thick, gray] (b.east) -- (c.west);
-                        \draw[-{Latex[length=2.1mm]}, very thick, dashed, taronja_impro!85!black]
-                            (a.north) .. controls (1.1, 1.05) and (3.0, 1.05) .. (c.north)
-                            node[midway, above, font=\scriptsize\bfseries, text=taronja_impro!85!black] {anticipa i dona sentit};
-                    \end{tikzpicture}
-                \end{center}
-            }%
+            \begin{tikzpicture}
+                \node[inner sep=0pt] (colL) {%
+                    \begin{minipage}{\textwidth}
+                        \begin{block}{\textit{Foreshadowing} (anticipació narrativa)}
+                            \small
+                            Recurs literari i cinematogràfic en què la persona autora dona \textbf{pistes o indicis subtils} sobre esdeveniments que passaran més endavant a la història.
+                        \end{block}
+                        \vspace{0.18cm}
+                        \begin{center}
+                            \begin{tikzpicture}[scale=0.94]
+                                % Piràmide de Freytag (1863) amb etiquetes inclinades als vessants
+                                \draw[very thick, citcea_blue]
+                                    (0,0) -- (0.95,0.10)
+                                    -- node[midway, sloped, below=1pt, font=\tiny, text=gray!85!black] {Acció ascendent} (2.55,1.58)
+                                    -- node[midway, sloped, below=1pt, font=\tiny, text=gray!85!black] {Acció descendent} (4.15,0.10)
+                                    -- (5.10,0);
+                                % Punts clau
+                                \fill[taronja_impro!90!black] (0.50,0.05) circle (2.4pt);
+                                \fill[citcea_blue] (2.55,1.58) circle (2.3pt);
+                                \fill[citcea_blue] (4.60,0.05) circle (2.3pt);
+                                % Etiquetes dels actes
+                                \node[below, font=\tiny\bfseries, text=taronja_impro!85!black, align=center] at (0.50,-0.02) {Exposició\\[-1pt]{\normalfont\tiny (pista subtil)}};
+                                \node[above, font=\scriptsize\bfseries, text=citcea_blue] at (2.55,1.62) {Clímax};
+                                \node[below, font=\tiny\bfseries, text=citcea_blue, align=center] at (4.60,-0.02) {Desenllaç\\[-1pt]{\normalfont\tiny (es resol)}};
+                                % Arc d'anticipació per sobre sense creuar text
+                                \draw[-{Latex[length=1.9mm]}, thick, dashed, taronja_impro!90!black]
+                                    (0.56,0.18) .. controls (1.65,2.10) and (3.45,2.10) .. (4.54,0.18)
+                                    node[pos=0.22, above left, font=\tiny\bfseries, text=taronja_impro!90!black] {anticipa};
+                                \node[font=\tiny\itshape, text=halfgray] at (2.55,-0.68) {Piràmide de Freytag (1863)};
+                            \end{tikzpicture}
+                        \end{center}
+                    \end{minipage}%
+                };
+                \useasboundingbox (colL.south west) rectangle (colL.north east);
+                \only<2->{%
+                    \begin{pgfinterruptboundingbox}
+                        \fill[white, fill opacity=0.68] ([xshift=-8pt,yshift=-8pt]colL.south west) rectangle ([xshift=10pt,yshift=4pt]colL.north east);
+                    \end{pgfinterruptboundingbox}
+                }%
+            \end{tikzpicture}
         \end{column}
         \begin{column}{0.48\textwidth}
             \visible<2->{%
-                \begin{block}{La pistola de Txékhov al teatre}
-                    \small
-                    «No s'ha de posar un fusell carregat a l'escenari si ningú té intenció de disparar-lo. No s'ha de prometre en va.»\\[4pt]
-                    {\scriptsize — \textbf{Anton Txékhov}, carta a A.\,S. Làzarev-Gruzinski (1 nov. 1889); I. Gurliand, \textit{Teatr i iskusstvo} (1904)}
-                \end{block}
-                \vspace{0.25cm}
+                \begin{tikzpicture}
+                    \node[inner sep=0pt] (colR) {%
+                        \begin{minipage}{\textwidth}
+                            \begin{block}{La pistola de Txékhov al teatre}
+                                \small
+                                «No s'ha de posar un fusell carregat a l'escenari si ningú té intenció de disparar-lo. No s'ha de prometre en va.»\\[3pt]
+                                {\scriptsize — \textbf{Anton Txékhov}, carta a A.\,S. Làzarev-Gruzinski (1 nov. 1889); I. Gurliand, \textit{Teatr i iskusstvo} (1904)}
+                            \end{block}
+                            \vspace{0.06cm}
+                            \begin{center}
+                                \begin{tikzpicture}[
+                                    act/.style={draw=ex_lila!75, fill=ex_lila!8, rounded corners=3pt, minimum width=2.25cm, minimum height=0.68cm, align=center, font=\scriptsize}
+                                ]
+                                    \node[act] (a1) at (0,0) {\textbf{Acte I}\\Apareix una pistola};
+                                    \node[act, draw=bg_vermella!80, fill=bg_vermella!10] (a2) at (3.20,0) {\textbf{Acte III}\\S'ha de disparar};
+                                    \draw[-{Latex[length=2mm]}, very thick, bg_vermella!80] (a1.east) -- (a2.west);
+                                \end{tikzpicture}
+                            \end{center}
+                            \vspace{0.05cm}
+                            {\footnotesize \textbf{A les presentacions:} tot detall o dada que mostris ha de reaparèixer amb propòsit; si no aporta al desenllaç, sobra.}
+                        \end{minipage}%
+                    };
+                    \useasboundingbox (colR.south west) rectangle (colR.north east);
+                    \only<3>{%
+                        \begin{pgfinterruptboundingbox}
+                            \fill[white, fill opacity=0.65] ([xshift=-8pt,yshift=-8pt]colR.south west) rectangle ([xshift=10pt,yshift=4pt]colR.north east);
+                        \end{pgfinterruptboundingbox}
+                    }%
+                \end{tikzpicture}
+            }%
+            \vspace{0.04cm}
+            \visible<3>{%
                 \begin{center}
-                    \begin{tikzpicture}[
-                        act/.style={draw=ex_lila!75, fill=ex_lila!8, rounded corners=3pt, minimum width=2.3cm, minimum height=0.82cm, align=center, font=\scriptsize}
-                    ]
-                        \node[act] (a1) at (0,0) {\textbf{Acte I}\\Apareix una pistola};
-                        \node[act, draw=bg_vermella!80, fill=bg_vermella!10] (a2) at (3.25,0) {\textbf{Acte III}\\S'ha de disparar};
-                        \draw[-{Latex[length=2mm]}, very thick, bg_vermella!80] (a1.east) -- (a2.west);
+                    \begin{tikzpicture}
+                        \node[draw=taronja_impro!85!black, fill=taronja_impro!14, rounded corners=4pt, line width=0.9pt, inner sep=5pt] {%
+                            \campanetatikz{0.62}{0}\hspace{0.32cm}%
+                            \parbox{4.15cm}{\scriptsize \textbf{Acte I d'aquest seminari:}\\deixem aquesta campaneta aquí…}%
+                        };
                     \end{tikzpicture}
                 \end{center}
-                \vspace{0.15cm}
-                {\small \textbf{A les presentacions:} tot detall o dada que introdueixis ha de reaparèixer amb propòsit; si no aporta al desenllaç, sobra.}
             }%
         \end{column}
     \end{columns}
@@ -274,8 +358,10 @@
     \vspace{0.15cm}
     \begin{columns}[c]
         \begin{column}{0.37\textwidth}
-            \textbf{1. L'anomalia a la gràfica}\\[2pt]
-            {\scriptsize Mostres una dada inicial amb un detall estrany; més tard hi fas zoom per revelar-ne la causa.}
+            \dimstep{2}{%
+                \textbf{1. Anomalia a la gràfica}\\[2pt]
+                {\scriptsize Un pic estrany a l'inici que més tard revela la causa.}%
+            }
         \end{column}
         \begin{column}{0.60\textwidth}
             \centering
@@ -297,6 +383,7 @@
                 \draw[gray!60, thin] (4.35,0.25) -- (6.65,0.25) (4.35,0.25) -- (4.35,1.2);
                 \draw[bg_vermella, very thick] (4.45,0.45) -- (5.05,0.45) -- (5.45,1.15) -- (5.85,0.45) -- (6.55,0.45);
                 \node[fill=bg_vermella!15, draw=bg_vermella, rounded corners=1pt, font=\tiny\bfseries, inner sep=1.5pt] at (5.95,1.02) {Error descobert!};
+                \only<2->{\fill[white, fill opacity=0.62] (-0.05,-0.05) rectangle (7.0,1.67);}
             \end{tikzpicture}
         \end{column}
     \end{columns}
@@ -304,8 +391,10 @@
     \visible<2->{%
         \begin{columns}[c]
             \begin{column}{0.37\textwidth}
-                \textbf{2. La dada o pregunta oberta}\\[2pt]
-                {\scriptsize Plantes una dada cridanera a l'inici sense explicar-la del tot i la tanques a la conclusió.}
+                \dimstep{3}{%
+                    \textbf{2. Dada o pregunta oberta}\\[2pt]
+                    {\scriptsize Una xifra cridanera que queda oberta i es resol al final.}%
+                }
             \end{column}
             \begin{column}{0.60\textwidth}
                 \centering
@@ -314,13 +403,14 @@
                     \fill[citcea_blue] (0,1.35) rectangle (2.9,1.62);
                     \node[white, font=\tiny\bfseries, anchor=west] at (0.08,1.48) {Slide 2 — Context};
                     \node[font=\Large\bfseries, text=taronja_impro!85!black] at (1.45,0.88) {17\,s};
-                    \node[font=\tiny, align=center] at (1.45,0.34) {temps perdut per usuari};
+                    \node[font=\tiny, align=center] at (1.45,0.34) {temps perdut per a \\ la persona usuària};
                     \draw[-{Latex[length=2mm]}, very thick, citcea_blue] (3.1,0.81) -- (3.85,0.81) node[midway, above, font=\tiny\bfseries] {tanca};
                     \draw[rounded corners=2pt, fill=white, draw=citcea_blue, thick] (4.05,0) rectangle (6.95,1.62);
                     \fill[citcea_blue] (4.05,1.35) rectangle (6.95,1.62);
                     \node[white, font=\tiny\bfseries, anchor=west] at (4.13,1.48) {Slide 18 — Impacte};
                     \node[font=\normalsize\bfseries, text=citcea_blue] at (5.5,0.88) {17\,s $\rightarrow$ 0,4\,s};
                     \node[font=\tiny\bfseries, text=ex_verd] at (5.5,0.34) {--97\% latència final};
+                    \only<3->{\fill[white, fill opacity=0.62] (-0.05,-0.05) rectangle (7.0,1.67);}
                 \end{tikzpicture}
             \end{column}
         \end{columns}
@@ -329,8 +419,8 @@
     \visible<3->{%
         \begin{columns}[c]
             \begin{column}{0.37\textwidth}
-                \textbf{3. El detall a l'arquitectura}\\[2pt]
-                {\scriptsize Ensenyes una peça o restricció «secundària» que després justifica la decisió final.}
+                \textbf{3. Detall a l'arquitectura}\\[2pt]
+                {\scriptsize Una peça aparentment menor que acaba sent la clau.}
             \end{column}
             \begin{column}{0.60\textwidth}
                 \centering
@@ -412,17 +502,20 @@
             \large
             \begin{enumerate}
                 \setlength{\itemsep}{0.48cm}
-                \item Presentem el repte
-                \item Com abordem el repte
-                \item Conclusions i què vull que recordeu
+                \item<1-> \dimstep{2}{Presentem el repte}
+                \item<2-> \dimstep{3}{Com abordem el repte}
+                \item<3-> \dimstep{4}{Conclusions i què vull que recordeu}
+                \item <4-> \dimstep{5}{Seguents passes i preguntes}
             \end{enumerate}
         \end{column}
     \end{columns}
     \vspace{0.28cm}
-    \begin{center}
-        {\color{citcea_blue!40}\rule{0.58\textwidth}{0.5pt}}\\[0.18cm]
-        {\large Us demostrem que en sabem i dubtes que tingueu}
-    \end{center}
+    \visible<5>{%
+        \begin{center}
+            {\color{citcea_blue!40}\rule{0.58\textwidth}{0.5pt}}\\[0.18cm]
+            {\large Us demostrem que en sabem molt}
+        \end{center}
+    }%
 \end{frame}
 
 % ===========================================================
@@ -653,7 +746,7 @@
 \iniciaseccio{Presència i estil}{Presència, vocabulari i ortografia}{8. PRESÈNCIA I \malament{BOCAVULARI} I ORTOGRAFIA}
 % ===========================================================
 
-\begin{frame}[t]{8. Presència i vocabulari i ortografia — Repassar i practicar}
+\begin{frame}[t]{8. Presència, vocabulari i ortografia — Repassar i practicar}
     \vspace{0.15cm}
     \only<1-3>{%
         \large
@@ -664,7 +757,7 @@
                 \normalsize
                 \begin{itemize}
                     \setlength{\itemsep}{0.18cm}
-                    \item Aglomeracions al costat del projector
+                    \item No aglomeracions al costat del projector
                     \item Qui passa les transparències està atent
                     \item Moure's per tot l'escenari
                 \end{itemize}
@@ -821,17 +914,18 @@
 \end{frame}
 
 % ===========================================================
-\iniciaseccio{Improvisació}{Improvisació teatral}{IMPROVISACIÓ TEATRAL}
+\iniciaseccio{I ara què?}{Improvisació teatral}{IMPROVISACIÓ TEATRAL}
 % ===========================================================
 
-\begin{frame}{Per què és important parlar en públic?}
+\begin{frame}[t]{Per què és important parlar en públic?}
+    \vspace{0.35cm}
     \Large
     \begin{enumerate}
         \setlength{\itemsep}{0.45cm}
-        \item Defensar projectes i idees amb seguretat
-        \item Connectar millor amb l'audiència (professorat, empresa, amistats)
-        \item Gestionar nervis i situacions imprevistes amb creativitat
-        \item Convèncer i guanyar-vos l'audiència
+        \item<1-> \dimstep{2}{Defensar projectes i idees amb seguretat}
+        \item<2-> \dimstep{3}{Connectar millor amb l'audiència (professorat, empresa, amistats)}
+        \item<3-> \dimstep{4}{Gestionar nervis i situacions imprevistes amb creativitat}
+        \item<4-> Convèncer i guanyar-vos l'audiència
     \end{enumerate}
 \end{frame}
 
@@ -897,6 +991,38 @@
     \end{columns}
 \end{frame}
 
+\begin{frame}{I ara què?}
+    \vfill
+    \begin{columns}[c]
+        \begin{column}{0.32\textwidth}
+            \centering
+            {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{2pt}\fcolorbox{taronja_impro!90!black}{white}{%
+                \includegraphics[height=4.0cm]{images/impro/estudiant_adormit.png}%
+            }}
+        \end{column}
+        \begin{column}{0.64\textwidth}
+            \Large
+            \textbf{Recordeu la pista de Bolonya (slide 4)?}\\[0.28cm]
+            \large
+            Fa \textbf{500 anys} que només escoltar asseguts adorm al banc.\\[0.22cm]
+            Tanquem el \textit{foreshadowing}: per aprendre a parlar en públic cal \textbf{aixecar-se i jugar}!
+        \end{column}
+    \end{columns}
+    \vspace{0.32cm}
+    \begin{center}
+        \begin{tikzpicture}
+            \node[fill=white, draw=taronja_impro!90!black, fill=taronja_impro!12, line width=1.2pt, rounded corners=4pt, inner sep=7pt] {%
+                \campanetatikz{0.78}{1}\hspace{0.38cm}%
+                \parbox{6.2cm}{%
+                    \small\textbf{DING!}\\[2pt]
+                    \scriptsize Es dispara la campaneta de l'Acte I. \\ Comença el \textbf{Karaoke de diapositives}!%
+                }%
+            };
+        \end{tikzpicture}
+    \end{center}
+    \vfill
+\end{frame}
+
 \begin{frame}{Preguntes i impro}
     \vfill
     \begin{center}
@@ -929,7 +1055,7 @@
         \item \textbf{Vera i Crossan (2005)} / \textbf{Crossan (1998)} — Improvisació i rendiment innovador en equips. \textit{Organization Science}, 16(3) \reflink{https://doi.org/10.1287/orsc.1050.0126}{DOI} i 9(5) \reflink{https://doi.org/10.1287/orsc.9.5.593}{DOI}
         \item \textbf{Pečiuliauskienė (2023)} — Claredat comunicativa, motivació i autoconfiança de l'estudiantat. \textit{Cogent Education}, 10(2), 2236463. \reflink{https://doi.org/10.1080/2331186X.2023.2236463}{DOI}
         \item \textbf{Quinn i Goody (2019)}; \textbf{McWilliam (2024)} — Reducció de l'ansietat de parlar en públic a la universitat. \textit{IJTLHE}, 31(3), 503–511; Tesi doctoral, Bangor Univ. \reflink{https://research.bangor.ac.uk/en/studentTheses/public-speaking-anxiety-past-present-and-future/}{Web}
-        \item \textbf{Txékhov, A. (1889)}; \textbf{Gurliand, I. (1904)} — Carta a A.\,S. Làzarev-Gruzinski (\textit{Polnoe sobranie}, t.\,3, p.\,273); \textit{Teatr i iskusstvo}, núm.\,28 (principi de l'arma de Txékhov).
+        \item \textbf{Freytag, G. (1863)} — \textit{Die Technik des Dramas} (piràmide narrativa); \textbf{Txékhov, A. (1889)} i \textbf{Gurliand, I. (1904)} — Carta a A.\,S. Làzarev-Gruzinski (\textit{Polnoe sobranie}, t.\,3, p.\,273) i \textit{Teatr i iskusstvo}, núm.\,28.
         \item \textbf{Zillmann, D. (1971)} — Teoria de la transferència de l'excitació (\textit{excitation transfer}). \textit{J. Exp. Social Psychology}, 7(4), 419–434. \reflink{https://doi.org/10.1016/0022-1031(71)90075-8}{DOI}; \textbf{Duarte, N. (2008)}, \textit{slide:ology}.
     \end{itemize}
 \end{frame}
