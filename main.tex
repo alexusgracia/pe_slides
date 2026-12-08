@@ -1,0 +1,743 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{preamble}
+
+% Macro per iniciar secció amb portada neta estil PPTX (Opció 1)
+%   #1: nom curt per a la barra lateral
+%   #2: títol complet
+%   #3: títol gran de la portada de secció
+\newcommand{\iniciaseccio}[3]{%
+    \section[#1]{#2}%
+    \begin{frame}{}
+        \vfill
+        \begin{center}
+            \begin{beamercolorbox}[sep=14pt,center,rounded=true,shadow=true]{block title}
+                \Large\bfseries #3
+            \end{beamercolorbox}
+        \end{center}
+        \vfill
+    \end{frame}
+}
+
+% Subratllat ondulat subtil tipus corrector ortogràfic
+\newcommand{\malament}[1]{%
+    \tikz[baseline=(word.base)]{%
+        \node[inner sep=0pt, outer sep=0pt] (word) {#1};
+        \draw[red!75!white, line width=0.85pt, decorate, decoration={snake, amplitude=0.8pt, segment length=4.2pt}]
+            ([yshift=-2.2pt]word.south west) -- ([yshift=-2.2pt]word.south east);
+    }%
+}
+
+% --- Dades de la presentació ---
+\title[Presentacions]{Com fer presentacions}
+\subtitle{De forma informal amb finalitats formals}
+\author[A. Gràcia-Calvo]{Alexandre Gràcia-Calvo}
+\institute{%
+    \large{\textbf{Projecte d'Enginyeria}} \\[3pt]
+    {\small Departament de Ciències de la Computació -- Facultat d'Informàtica de Barcelona (FIB)} \\
+    {\small Universitat Politècnica de Catalunya (UPC)}
+}
+\date{}
+\titlegraphic{%
+    \includegraphics[height=0.82cm]{images/logo_fib_upc.png}%
+    \hspace{0.9cm}%
+    \includegraphics[height=0.82cm]{images/logo_cs_upc.png}%
+}
+
+% ===========================================================
+\begin{document}
+
+% --- Portada ---
+\begin{frame}[plain]
+    \hspace*{-0.55cm}\parbox[t]{\textwidth}{%
+        \titlepage
+    }
+\end{frame}
+
+% ===========================================================
+% Bloc inicial (PPTX p. 2-10): exemple de mala estructura vs. bona estructura
+% ===========================================================
+\begin{frame}{Com es feien les presentacions fa 500 anys?}
+    \only<1>{%
+        \vfill
+        \begin{center}
+            \LARGE\bfseries COM ES FEIEN LES PRESENTACIONS \\ FA 500 ANYS?
+        \end{center}
+        \vfill
+    }%
+    \only<2>{%
+        \begin{center}
+            \includegraphics[height=0.82\textheight]{images/impro/image2.png}
+        \end{center}
+    }%
+    % Pas 3: lectura invertida dreta -> esquerra (imatge a la dreta, text alineat a la dreta a l'esquerra)
+    \only<3>{%
+        \begin{columns}[c]
+            \begin{column}{0.41\textwidth}
+                \raggedleft\large
+                Universitat de Bolonya (primera a Europa)
+            \end{column}
+            \begin{column}{0.56\textwidth}
+                \centering
+                \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/impro/image2.png}
+            \end{column}
+        \end{columns}
+    }%
+    % Pas 4: salt incòmode! La imatge salta a l'esquerra i el text a la dreta amb un buit enorme
+    \only<4>{%
+        \begin{columns}[c]
+            \begin{column}{0.56\textwidth}
+                \centering
+                \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/impro/image2.png}
+            \end{column}
+            \begin{column}{0.41\textwidth}
+                \begin{minipage}[c][0.72\textheight][t]{\textwidth}
+                    \large \mbox{Universitat de Bolonya} (primera a Europa)
+                    \vfill
+                    \textit{Laurentius de Voltolina}
+                \end{minipage}
+            \end{column}
+        \end{columns}
+    }%
+    % Pas 5: torna a saltar a l'inrevés (imatge dreta, text desordenat i enganxat a l'esquerra)
+    \only<5>{%
+        \begin{columns}[c]
+            \begin{column}{0.41\textwidth}
+                \begin{minipage}[c][0.72\textheight][t]{\textwidth}
+                    \raggedleft\large
+                    Universitat de Bolonya (primera a Europa)
+                    \vfill
+                    \textit{Laurentius de Voltolina}\\[0.25cm]
+                    \textit{Liber ethicorum} des Henricus de Allemania (s.\,XIV)
+                \end{minipage}
+            \end{column}
+            \begin{column}{0.56\textwidth}
+                \centering
+                \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/impro/image2.png}
+            \end{column}
+        \end{columns}
+    }%
+\end{frame}
+
+\begin{frame}{}
+    \vfill
+    \begin{center}
+        \Huge\bfseries HO FEM MILLOR?
+    \end{center}
+    \vfill
+\end{frame}
+
+\begin{frame}{Com es feien les presentacions fa 500 anys?}
+    \begin{columns}[c]
+        \begin{column}{0.42\textwidth}
+            \large
+            \begin{itemize}
+                \item<1-> \dimstep{2}{Universitat de Bolonya (primera a Europa)}
+                \vspace{0.6cm}
+                \item<2-> \dimstep{3}{\textit{Laurentius de Voltolina}}
+                \vspace{0.6cm}
+                \item<3-> \textit{Liber ethicorum} des Henricus de Allemania (s.\,XIV)
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.55\textwidth}
+            \centering
+            \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/impro/image2.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ===========================================================
+\iniciaseccio{Objectiu}{Quin és l'objectiu d'una presentació?}{1. QUIN ÉS L'OBJECTIU D'UNA PRESENTACIÓ?}
+% ===========================================================
+
+\begin{frame}{1. Quin és l'objectiu d'una presentació?}
+    \begin{columns}[c]
+        \begin{column}{0.485\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{images/impro/image4_eq.png}
+        \end{column}
+        \begin{column}{0.485\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{images/impro/image3_eq.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}[t]{1. Quin és l'objectiu d'una presentació? — Explicar una història}
+    \vspace{0.1cm}
+    \begin{center}
+        \includegraphics[height=0.50\textheight]{images/impro/image5.png}
+    \end{center}
+    \vspace{0.15cm}
+    \begin{columns}[b]
+        \begin{column}{0.72\textwidth}
+            \large
+            \begin{enumerate}
+                \item<1-> \dimstep{2}{Connectar amb l'audiència}
+                \item<2-> \dimstep{3}{Dirigir i mantenir l'atenció amb llenguatge simple}
+                \item<3-> Promoure la comprensió i el record futur
+            \end{enumerate}
+        \end{column}
+        \begin{column}{0.26\textwidth}
+            \visible<3>{%
+                \centering
+                \href{https://www.youtube.com/watch?v=KFMEAGCydS0}{%
+                    \parbox[c]{1.25cm}{\centering\includegraphics[height=0.95cm]{images/impro/image6.png}\\[-2pt]\scriptsize\bfseries VÍDEO 1}%
+                }%
+                \hspace{0.15cm}%
+                \href{https://www.youtube.com/watch?v=EsTQtzcz7v8}{%
+                    \parbox[c]{1.25cm}{\centering\includegraphics[height=0.95cm]{images/impro/image6.png}\\[-2pt]\scriptsize\bfseries VÍDEO 2}%
+                }%
+            }%
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ===========================================================
+\iniciaseccio{Com començar}{Com comencem una presentació?}{2. COM COMENCEM UNA PRESENTACIÓ?}
+% ===========================================================
+
+\begin{frame}[t]{2. Com comencem una presentació? — Amb una pregunta}
+    \vspace{0.1cm}
+    \begin{columns}[c]
+        \begin{column}{0.485\textwidth}
+            \centering
+            \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{images/impro/image7.png}
+        \end{column}
+        \begin{column}{0.485\textwidth}
+            \centering
+            \includegraphics[width=\textwidth,height=0.32\textheight,keepaspectratio]{images/impro/image8_cropped.png}
+        \end{column}
+    \end{columns}
+    \vspace{0.25cm}
+    \begin{columns}[T]
+        \begin{column}{0.56\textwidth}
+            \visible<2->{%
+                \large
+                \begin{enumerate}
+                    \item<2-> \dimstep{4}{%
+                        Índex $\rightarrow$
+                        \only<2>{\raisebox{-0.25\height}{\includegraphics[height=0.65cm]{images/impro/image9.png}}}%
+                        \only<3->{Indicador de progrés}%
+                    }
+                    \item<4-> \dimstep{5}{No hi ha pressa\only<4>{ $\rightarrow$ donar 3 segons}}
+                    \item<5-> Balanç entre llenguatge corporal, oral i transparències
+                \end{enumerate}
+            }%
+            \only<3>{%
+                \vspace{0.2cm}
+                \hspace*{1.2em}{\large\textbf{Sempre enumerar les pàgines!}}
+            }%
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \visible<3>{%
+                \centering
+                \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{images/impro/image10.png}
+            }%
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ===========================================================
+\iniciaseccio{Què incloure}{Què han de contenir?}{3. QUÈ HAN DE CONTENIR?}
+% ===========================================================
+
+\begin{frame}{3. Què han de contenir? — Introducció, cos i conclusions}
+    \begin{columns}[c]
+        \begin{column}{0.53\textwidth}
+            \centering
+            \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{images/impro/image11.png}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \large
+            \begin{enumerate}
+                \setlength{\itemsep}{0.45cm}
+                \item Presentem el repte
+                \item Com abordem el repte
+                \item Conclusions i què vull que recordeu
+                \item Us demostrem que en sabem i dubtes que tingueu
+            \end{enumerate}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ===========================================================
+\iniciaseccio{Què evitar}{Què no han de contenir?}{4. QUÈ NO HAN DE CONTENIR?}
+% ===========================================================
+
+\begin{frame}{4. Què no han de contenir?}
+    \vfill
+    \begin{center}
+        \begin{tikzpicture}
+            \useasboundingbox (-6.0,-2.8) rectangle (6.0,2.7);
+            \node<1->[rotate=-10, font=\Large\bfseries] at (0, 2.0) {ÍNDEX};
+            \node<2->[rotate=12, scale=1.25, font=\Huge\bfseries] at (0.7, 0.5) {ÍNDEX};
+            \node<3->[rotate=-15, scale=3.6, font=\Huge\bfseries] at (0.2, -1.1) {ÍNDEX};
+        \end{tikzpicture}
+    \end{center}
+    \vfill
+\end{frame}
+
+\begin{frame}{4. Què no han de contenir?}
+    \large
+    \begin{enumerate}
+        \item Més de 75 paraules per transparència (segons Nancy Duarte)
+    \end{enumerate}
+    \vspace{0.3cm}
+    \begin{columns}[c]
+        \begin{column}{0.58\textwidth}
+            \centering
+            \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{images/impro/image12.png}
+        \end{column}
+        \begin{column}{0.39\textwidth}
+            \Large Ni tampoc més d'un concepte complex per transparència
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{4. Què no han de contenir? — Sliduments}
+    \begin{center}
+        \begin{tikzpicture}
+            \node[inner sep=0pt] (doc) {\includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{images/impro/image13.png}};
+            \useasboundingbox (doc.south west) rectangle (doc.north east);
+            \node<2->[rotate=18, scale=2.05, text=bg_vermella, font=\Huge\bfseries] at (doc.center) {SLIDUMENTS};
+            \node<3>[anchor=south east, fill=white, fill opacity=0.94, text opacity=1, rounded corners=3pt, inner sep=6pt, align=right]
+                at ([xshift=-0.12cm, yshift=0.12cm]doc.south east) {%
+                    \normalsize\textbf{SLIDES + DOCUMENTS = SLIDUMENTS}\\[2pt]
+                    \small (M'espero a la peli)
+                };
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{4. Què no han de contenir?}
+    \large
+    \begin{enumerate}
+        \item {\color{halfgray} Més de 75 paraules per transparència}
+        \item Diagrames complexos
+    \end{enumerate}
+    \vspace{0.15cm}
+    \begin{center}
+        \includegraphics[width=0.88\textwidth,height=0.64\textheight,keepaspectratio]{images/impro/image14.png}
+    \end{center}
+\end{frame}
+
+\begin{frame}[t]{4. Què no han de contenir?}
+    \vspace{0.2cm}
+    \begin{tikzpicture}[remember picture, overlay]
+        \only<3>{%
+            \fill[bg_groga] (current page.south west) ++(2.0cm,0) rectangle ([yshift=-\headheight]current page.north east);
+        }%
+        \only<4>{%
+            \fill[bg_fosca] (current page.south west) ++(2.0cm,0) rectangle ([yshift=-\headheight]current page.north east);
+        }%
+        \only<5>{%
+            \fill[bg_vermella] (current page.south west) ++(2.0cm,0) rectangle ([yshift=-\headheight]current page.north east);
+        }%
+    \end{tikzpicture}
+    \large
+    \begin{enumerate}
+        \item {\color{halfgray} Més de 75 paraules per transparència}
+        \item {\color{halfgray} Diagrames complexos}
+        \item Colors estranys
+    \end{enumerate}
+    \vspace{0.7cm}
+    \only<2>{%
+        \hspace*{2.0cm}\begin{minipage}{0.7\textwidth}\LARGE\bfseries
+            {\color{bg_groga} Exemple número 1}\\[0.25cm]
+            {\color{bg_vermella} Exemple número 2}\\[0.25cm]
+            {\color{ex_cian} Exemple número 3}\\[0.25cm]
+            {\color{ex_lila} Exemple número 4}
+        \end{minipage}
+    }%
+    \only<3>{%
+        \hspace*{2.0cm}\begin{minipage}{0.7\textwidth}\LARGE\bfseries
+            {\color{gray!30} Exemple número 1}\\[0.25cm]
+            {\color{bg_vermella} Exemple número 2}\\[0.25cm]
+            {\color{ex_cian} Exemple número 3}\\[0.25cm]
+            {\color{ex_lila} Exemple número 4}
+        \end{minipage}
+    }%
+    \only<4>{%
+        \hspace*{2.0cm}\begin{minipage}{0.7\textwidth}\LARGE\bfseries
+            {\color{ex_porpra} Exemple número 1}\\[0.25cm]
+            {\color{bg_vermella} Exemple número 2}\\[0.25cm]
+            {\color{ex_verd} Exemple número 3}\\[0.25cm]
+            {\color{ex_gris} Exemple número 4}
+        \end{minipage}
+    }%
+    \only<5>{%
+        \hspace*{2.0cm}\begin{minipage}{0.7\textwidth}\LARGE\bfseries
+            {\color{ex_porpra} Exemple número 1}\\[0.25cm]
+            {\color{gray!35} Exemple número 2}\\[0.25cm]
+            {\color{ex_verd} Exemple número 3}\\[0.25cm]
+            {\color{ex_gris} Exemple número 4}
+        \end{minipage}
+    }%
+\end{frame}
+
+% ===========================================================
+\iniciaseccio{Imatges}{Imatges}{5. IMATGES}
+% ===========================================================
+
+\begin{frame}{\only<1>{5. Imatges — Metàfores}\only<2>{5. Imatges — Metàfores (UPGRADED)}}
+    \begin{columns}[c]
+        \begin{column}{0.38\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{images/impro/image17_eq.png}\\[0.10cm]
+            \includegraphics[width=\textwidth]{images/impro/image18_eq.png}\\[0.10cm]
+            \includegraphics[width=\textwidth]{images/impro/image15_eq.png}
+        \end{column}
+        \begin{column}{0.59\textwidth}
+            \centering
+            \only<1>{%
+                \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{images/impro/image16.png}
+            }%
+            \only<2>{%
+                \begin{tikzpicture}[scale=1.0]
+                    \def\R{3.05}
+                    % 60% Taronges: des de -128 fins a +88 graus (216 graus)
+                    \fill[taronja_impro] (0,0) -- (-128:\R) arc (-128:88:\R) -- cycle;
+                    % 15% Maduixes: des de +88 fins a +142 graus (54 graus)
+                    \fill[red] (0,0) -- (88:\R) arc (88:142:\R) -- cycle;
+                    % 25% Llimones: des de +142 fins a +232 graus (90 graus)
+                    \fill[yellow] (0,0) -- (142:\R) arc (142:232:\R) -- cycle;
+                    % Contorn gruixut negre
+                    \draw[line width=1.8pt, black] (0,0) circle (\R);
+                    % Etiquetes interiors clares i grans
+                    \node[align=center, text=black] at (115:1.90) {\normalsize\bfseries 15\%\\[-1pt]\small\bfseries MADUIXES};
+                    \node[align=center, text=black] at (187:1.65) {\large\bfseries 25\%\\[-1pt]\normalsize\bfseries LLIMONES};
+                    \node[align=center, text=black] at (-20:1.52) {\Huge\bfseries 60\%\\[-1pt]\large\bfseries TARONGES};
+                \end{tikzpicture}
+            }%
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ===========================================================
+\iniciaseccio{Trucs escènics}{Truco de l'almendruco}{6. TRUCO DE L'ALMENDRUCO}
+% ===========================================================
+
+\begin{frame}[t]{6. Truco de l'almendruco — The Almond Tree Trick}
+    \vspace{0.05cm}
+    \begin{columns}[T]
+        \begin{column}{0.54\textwidth}
+            \large
+            \begin{enumerate}
+                \item<1-> \dimstep{2}{Targetes}
+                \item<2-> \dimstep{3}{Ampolla/tassa d'aigua}
+            \end{enumerate}
+            \vspace{0.15cm}
+            \visible<2->{%
+                \noindent\raisebox{0pt}{\includegraphics[height=3.55cm]{images/impro/image21_tall.png}}%
+                \hfill%
+                \begin{minipage}[b][3.55cm][s]{2.55cm}
+                    \includegraphics[height=1.71cm,width=2.55cm]{images/impro/image20.png}
+                    \vfill
+                    \includegraphics[height=1.71cm,width=2.55cm]{images/impro/image23.png}
+                \end{minipage}\par
+            }%
+            \vspace{0.25cm}\par
+            \visible<3->{%
+                {\large\color{citcea_blue} 3.}\hspace{0.45em}{\large Posar-se davant del projector}\par
+            }%
+        \end{column}
+        \begin{column}{0.43\textwidth}
+            \centering
+            \includegraphics[width=\textwidth,height=3.45cm,keepaspectratio]{images/impro/image19_eq.png}\par
+            \vspace{0.22cm}\par
+            \visible<3->{%
+                \includegraphics[width=\textwidth,height=3.45cm,keepaspectratio]{images/impro/image24.png}%
+            }%
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ===========================================================
+\iniciaseccio{Transicions}{Transicions}{7. TRANSICIONS}
+% ===========================================================
+
+\begin{frame}[t]{7. Transicions — Més trucs}
+    \vspace{0.2cm}
+    \large
+    \begin{enumerate}
+        \item<1-> \dimstep{2}{Opacitat}
+        \item<2-> \dimstep{3}{Desplegar\only<2>{ (no llegir)}}
+        \item<3-> Duplicar transparències
+    \end{enumerate}
+    \vspace{0.25cm}
+    \only<2>{%
+        \begin{center}
+            \begin{minipage}{0.96\textwidth}
+                \footnotesize
+                Parlar en públic ofereix beneficis substancials en diverses àrees de la vida. Desenvolupa habilitats de comunicació essencials, millora la confiança i l'autoestima, i fomenta la capacitat d'influenciar i persuadir. A més, ajuda a dominar el nerviosisme i a gestionar l'estrès, potenciant la resiliència emocional. A nivell professional, parlar en públic pot obrir portes a noves oportunitats laborals i potencialment impulsar la carrera. A nivell personal, pot enriquir les relacions interpersonals i crear connexions significatives amb altres persones.
+            \end{minipage}
+            \vspace{0.35cm}
+
+            {\fontsize{48}{52}\selectfont\bfseries 75}
+        \end{center}
+    }%
+    \only<3>{%
+        \vspace{0.3cm}
+        \begin{center}
+            \includegraphics[width=0.98\textwidth,height=0.40\textheight,keepaspectratio]{images/impro/image25.png}
+        \end{center}
+    }%
+\end{frame}
+
+% ===========================================================
+\iniciaseccio{Presència i estil}{Presència, vocabulari i ortografia}{8. PRESÈNCIA I \malament{BOCAVULARI} I ORTOGRAFIA}
+% ===========================================================
+
+\begin{frame}[t]{8. Presència i vocabulari i ortografia — Repassar i practicar}
+    \vspace{0.15cm}
+    \only<1-3>{%
+        \large
+        \begin{enumerate}
+            \setlength{\itemsep}{0.25cm}
+            \item<1-> \dimstep{2}{Presència}
+            \only<1>{%
+                \normalsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.18cm}
+                    \item Aglomeracions al costat del projector
+                    \item Qui passa les transparències està atent
+                    \item Moure's per tot l'escenari
+                \end{itemize}
+            }%
+            \item<2-> \dimstep{3}{Vocabulari}
+            \only<2>{%
+                \normalsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.18cm}
+                    \item Falques verbals / \textit{muletillas}
+                    \item Res de «vale?»
+                    \item Respectar els temps
+                \end{itemize}
+            }%
+            \item<3-> Ortografia
+        \end{enumerate}
+    }%
+    \only<4-6>{%
+        \begin{columns}[c]
+            \begin{column}{0.25\textwidth}
+                \normalsize
+                \begin{enumerate}
+                    \setlength{\itemsep}{0.32cm}
+                    \item {\color{halfgray} Presència}
+                    \item {\color{halfgray} Vocabulari}
+                    \item \dimstep{6}{Ortografia}
+                    \item<6-> Gests corporals
+                \end{enumerate}
+            \end{column}
+            \begin{column}{0.73\textwidth}
+                \centering
+                \only<4-5>{%
+                    \begin{columns}[c]
+                        \begin{column}{0.43\textwidth}
+                            \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{images/impro/image26_top.png}
+                        \end{column}
+                        \begin{column}{0.54\textwidth}
+                            \visible<5>{%
+                                \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{images/impro/image27.png}%
+                            }%
+                        \end{column}
+                    \end{columns}
+                }%
+                \only<6>{%
+                    \includegraphics[height=0.45\textheight]{images/impro/image28.png}%
+                    \hfill%
+                    \includegraphics[height=0.45\textheight]{images/impro/image29_crop.png}
+                }%
+            \end{column}
+        \end{columns}
+    }%
+\end{frame}
+
+% ===========================================================
+\iniciaseccio{Conclusions}{Conclusions}{9. CONCLUSIONS}
+% ===========================================================
+
+\begin{frame}[t]{9. Conclusions — La penya què recordarà}
+    \vspace{0.15cm}
+    \large
+    \begin{enumerate}
+        \item<1-> \dimstep{2}{És pràcticament el que recordarà tota persona}
+        \item<2-> \dimstep{3}{Què ha suposat per a vosaltres i beneficis}
+        \item<3-> Incloure les passes futures
+    \end{enumerate}
+    \visible<3>{%
+        \vspace{0.15cm}
+        \begin{center}
+            \includegraphics[height=0.56\textheight]{images/impro/image30_clean.png}
+        \end{center}
+    }%
+\end{frame}
+
+\begin{frame}{9.5. Conclusions — La penya què recordarà}
+    \centering
+    {\Large Fer llista de les coses que volem que el públic recordi}\\[0.45cm]
+    \begin{columns}[c]
+        \begin{column}{0.32\textwidth}
+            \centering
+            \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{images/impro/image31.png}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \centering
+            \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{images/impro/image32.png}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \centering
+            \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{images/impro/image33.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ===========================================================
+\iniciaseccio{Preguntes}{Tancament i preguntes}{10. TANCAMENT I PREGUNTES}
+% ===========================================================
+
+\begin{frame}[t]{10. Tancament i preguntes}
+    \vspace{0.25cm}
+    \large
+    \begin{enumerate}
+        \setlength{\itemsep}{0.32cm}
+        \item<1-> \dimstep{2}{Previsió de què em preguntaran (portar les preguntes preparades)}
+        \item<2-> \dimstep{3}{No avançar-se a la pregunta}
+        \item<3-> \dimstep{4}{Si fan bateria de preguntes, repetir la pregunta a l'inici de les respostes}
+        \item<4-> \dimstep{5}{Respondre a qui t'ha preguntat}
+        \item<5-> \dimstep{6}{Començar amb alguna cosa diferent de NO}
+        \item<6-> Si no ho sabem, dir que no ho sabem. No fabular
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Abans d'acabar}
+    \begin{columns}[T]
+        \begin{column}{0.318\textwidth}
+            \parbox[t][1.35cm]{\textwidth}{%
+                {\LARGE 1}\\[3pt]
+                \textbf{FORA ÍNDEX}%
+            }\\[0.15cm]
+            \centering
+            \includegraphics[width=\textwidth]{images/impro/image34_eq.png}
+        \end{column}
+        \begin{column}{0.318\textwidth}
+            \parbox[t][1.35cm]{\textwidth}{%
+                {\LARGE 2}\\[3pt]
+                \textbf{ATENCIÓ ALS DETALLS}%
+            }\\[0.15cm]
+            \centering
+            \includegraphics[width=\textwidth]{images/impro/image35_eq.png}
+        \end{column}
+        \begin{column}{0.318\textwidth}
+            \parbox[t][1.35cm]{\textwidth}{%
+                {\LARGE 3}\\[3pt]
+                \textbf{MENYS ÉS MÉS}\\ {\small (prioritzar)}%
+            }\\[0.15cm]
+            \centering
+            \includegraphics[width=\textwidth]{images/impro/image36_eq.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Pausa de 10 segons}
+    \vfill
+    \begin{center}
+        {\Huge\bfseries PAUSA DE 10 SEGONS}\\[0.5cm]
+        \includegraphics[height=0.56\textheight]{images/impro/image39.png}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ===========================================================
+\iniciaseccio{Improvisació}{Improvisació teatral}{IMPROVISACIÓ TEATRAL}
+% ===========================================================
+
+\begin{frame}{Per què és important parlar en públic?}
+    \Large
+    \begin{enumerate}
+        \setlength{\itemsep}{0.45cm}
+        \item Defensar projectes i idees amb seguretat
+        \item Connectar millor amb l'audiència (professorat, empresa, amistats)
+        \item Gestionar nervis i situacions imprevistes amb creativitat
+        \item Convèncer i guanyar-vos l'audiència
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Com ens ajuda la improvisació teatral?}
+    \begin{columns}[c]
+        \begin{column}{0.42\textwidth}
+            \normalsize
+            \begin{itemize}
+                \setlength{\itemsep}{0.20cm}
+                \item<1-> \dimstep{2}{Adaptabilitat i resposta a l'imprevist}
+                \item<2-> \dimstep{3}{Escolta activa i «Sí, i…»}
+                \item<3-> \dimstep{4}{Creativitat i desbloqueig d'idees}
+                \item<4-> \dimstep{5}{Comunicació clara i presència escènica}
+                \item<5-> \dimstep{6}{Treball en equip i confiança mútua}
+                \item<6-> \dimstep{7}{Gestió de l'estrès i tolerància al fracàs}
+                \item<7-> Lideratge i confiança personal
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.55\textwidth}
+            \only<1>{%
+                \begin{block}{Adaptabilitat i resposta a l'imprevist}
+                    \normalsize
+                    A l'escenari d'impro no hi ha guió i cada intervenció obliga a reaccionar en una fracció de segon. Aquest entrenament t'acostuma a canviar de direcció amb naturalitat, la qual cosa és molt útil quan un projecte pivota, un \textit{stakeholder} demana un gir inesperat o apareix un problema d'última hora.
+                \end{block}
+            }%
+            \only<2>{%
+                \begin{block}{Escolta activa i «Sí, i…»}
+                    \normalsize
+                    Perquè l'escena funcioni, has d'escoltar de veritat el que diuen les companyes i companys i construir-hi a sobre («sí, i…»). Aquest hàbit traslladat a l'empresa millora reunions, entrevistes i negociacions, perquè captes matisos i mostres que valores l'aportació de l'altre.
+                \end{block}
+            }%
+            \only<3>{%
+                \begin{block}{Creativitat i desbloqueig d'idees}
+                    \normalsize
+                    La creació espontània trenca patrons mentals. En els jocs d'impro, propostes esbojarrades es converteixen en històries plausibles. Això fomenta una mentalitat oberta que facilita generar solucions innovadores o enfocaments fora del comú en sessions de \textit{brainstorming}.
+                \end{block}
+            }%
+            \only<4>{%
+                \begin{block}{Comunicació clara i presència escènica}
+                    \normalsize
+                    Practicar projecció de veu, llenguatge corporal i ritme narratiu t'ajuda a transmetre missatges amb convicció. Tant si presentes un projecte a l'equip directiu com si defenses una idea davant de \textit{stakeholders}, mostraràs seguretat i captaràs millor l'atenció.
+                \end{block}
+            }%
+            \only<5>{%
+                \begin{block}{Treball en equip i confiança mútua}
+                    \normalsize
+                    A la improvisació, ningú «guanya» individualment. Cal cooperar i, sovint, cedir protagonisme perquè la història avanci. Aquesta dinàmica reforça la cohesió d'equip, afavoreix la delegació i crea un ambient on tothom se sent escoltat.
+                \end{block}
+            }%
+            \only<6>{%
+                \begin{block}{Gestió de l'estrès i tolerància al fracàs i la frustració}
+                    \normalsize
+                    Equivocar-se a l'escenari és part del joc; l'important és reconduir-ho amb humor. Això redueix la por a fer el ridícul, ajuda a manejar la pressió de terminis ajustats i permet encarar errors reals amb calma i solucions creatives.
+                \end{block}
+            }%
+            \only<7>{%
+                \begin{block}{Lideratge i confiança personal}
+                    \normalsize
+                    Sortir al davant sense text fa créixer l'autoestima i la capacitat de prendre decisions ràpides. Les persones que practiquen la impro tendeixen a liderar converses, motivar equips i inspirar confiança, fins i tot en situacions amb informació incompleta.
+                \end{block}
+            }%
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Preguntes i impro}
+    \vfill
+    \begin{center}
+        \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{images/impro/image40.png}
+    \end{center}
+    \vfill
+\end{frame}
+
+% --- Transparència final ---
+\begin{frame}[plain]
+    \hspace*{-0.55cm}\parbox[t]{\textwidth}{%
+        \titlepage
+    }
+\end{frame}
+
+\end{document}

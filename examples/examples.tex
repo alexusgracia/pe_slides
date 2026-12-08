@@ -1,0 +1,491 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+% Allow loading preamble.sty from parent directory (main.tex at root only needs \usepackage{preamble})
+\makeatletter
+\def\input@path{{./}{../}}
+\makeatother
+\usepackage{preamble}
+
+% --- Presentation metadata ---
+\title[Examples]{CITCEA-UPC Slide Examples Catalog}
+\subtitle{Copy-paste templates for Beamer presentations}
+\author[CITCEA-UPC]{CITCEA-UPC}
+\institute{\large{\textbf{CITCEA-UPC}} \\ {\small Universitat Politècnica de Catalunya}}
+\date{\today}
+% \titlegraphic{\includegraphics[height=1.0cm]{images/logo_etseib_upc.png}}
+
+% ===========================================================
+\begin{document}
+
+% --- Title slide ---
+\begin{frame}[plain]
+    \hspace*{-1.0cm}\parbox[t]{\textwidth}{%
+        \titlepage
+    }
+\end{frame}
+
+% --- Global table of contents ---
+\begin{frame}{Contents}
+    \footnotesize
+    \tableofcontents
+\end{frame}
+
+% ===========================================================
+\section{Lists, Columns \& Blocks}
+
+% --- Section divider slide (copy-paste for new sections) ---
+\begin{frame}{}
+    \tableofcontents[currentsection]
+\end{frame}
+
+\subsection{Lists \& Checkmarks}
+
+% --- Copy-paste: Nested itemize & enumerate with citations ---
+\begin{frame}{Nested Lists and Citations}
+    \begin{itemize}
+        \item \textbf{Main bullet point:} First-level item with a citation~\cite{gomis2022steady, lacerda2022phasor}.
+        \begin{itemize}
+            \item Second-level sub-item with technical context~\cite{machowski2020power}.
+            \begin{itemize}
+                \item Third-level detail item.
+            \end{itemize}
+        \end{itemize}
+        \item \textbf{Numbered procedure:}
+        \begin{enumerate}
+            \item Initialize steady-state power flow.
+            \item Apply disturbance or parameter sweep.
+            \begin{enumerate}
+                \item Check converter current limits.
+                \item Verify voltage stability margins.
+            \end{enumerate}
+        \end{enumerate}
+    \end{itemize}
+\end{frame}
+
+% --- Copy-paste: Checkmarks and crosses ---
+\begin{frame}{Checklist with Checkmarks and Crosses}
+    \begin{itemize}
+        \item[\textcolor{green!60!black}{\ding{51}}] Formulate converter-saturated steady-state solver.
+        \item[\textcolor{green!60!black}{\ding{51}}] Validate results against time-domain simulation.
+        \item[\textcolor{red!70!black}{\ding{55}}] Extend formulation to unbalanced multi-converter grids (pending).
+    \end{itemize}
+    \vspace{0.4cm}
+    Inline summary: Speed: \textcolor{green!60!black}{\ding{51}}, \quad Complexity: \textcolor{red!70!black}{\ding{55}}, \quad Accuracy: $\approx$
+\end{frame}
+
+\subsection{Columns \& Blocks}
+
+% --- Copy-paste: Two-column layout with Beamer blocks ---
+\begin{frame}{Two-Column Layout and Blocks}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Standard Block}
+                Highlight key definitions, assumptions, or model equations in a clean blue box.
+            \end{block}
+            \begin{exampleblock}{Example Block}
+                Show a concrete use case, numerical result, or positive takeaway.
+            \end{exampleblock}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{alertblock}{Alert Block}
+                Draw attention to converter saturation limits, convergence pitfalls, or warnings.
+            \end{alertblock}
+            \vspace{0.2cm}
+            \begin{itemize}
+                \item Columns align cleanly with \texttt{[T]} (top-aligned).
+                \item Use \texttt{0.48\textbackslash textwidth} to leave breathing room.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ===========================================================
+\section{Equations \& Optimization}
+
+\subsection{Matrices, Phasors \& Units}
+
+% --- Copy-paste: Numbered equations, matrices, phasors, siunitx ---
+\begin{frame}{Matrix Systems, Phasors, and SI Units}
+    Extended Newton-Raphson step with bold vectors (\texttt{\textbackslash bm}) and \eqref{eq:nr_example}:
+    \begin{equation}
+        \begin{pmatrix}
+            \bm{\Delta f}_P \\
+            \bm{\Delta f}_Q \\
+            \bm{\Delta f}_{I^2}
+        \end{pmatrix} = -
+        \begin{pmatrix}
+            \frac{d\bm{f}_P}{d\bm{\theta}} & \frac{d\bm{f}_P}{d\bm{\nu}} \\
+            \frac{d\bm{f}_Q}{d\bm{\theta}} & \frac{d\bm{f}_Q}{d\bm{\nu}} \\
+            \frac{d\bm{f}_{I^2}}{d\bm{\theta}} & \frac{d\bm{f}_{I^2}}{d\bm{\nu}}
+        \end{pmatrix}
+        \begin{pmatrix}
+            \bm{\Delta \theta} \\
+            \bm{\Delta \nu}
+        \end{pmatrix},
+        \label{eq:nr_example}
+    \end{equation}
+    where phasor quantities use \texttt{\textbackslash underline} and \texttt{steinmetz} (\texttt{\textbackslash phase}):
+    \begin{equation}
+        \underline{V} = V \phase{30^\circ}, \qquad
+        \bm{c}^e = [\underbrace{c_0^{e_0}, \dots, c_{N-1}^{e_0}}_{\text{bus 0}}, \dots, \underbrace{c_0^{e_w}, \dots, c_{N-1}^{e_w}}_{\text{bus } w}],
+    \end{equation}
+    for a nominal grid at $f_n = \SI{50}{\hertz}$ and $V_n = \SI{400}{\kilo\volt}$.
+\end{frame}
+
+\subsection{Piecewise \& Optimization}
+
+% --- Copy-paste: Piecewise cases with \coloneqq and constrained optimization ---
+\begin{frame}{Piecewise Functions and Constrained Optimization}
+    Piecewise grid-code injection law using \texttt{\textbackslash coloneqq} and \texttt{cases}:
+    \begin{equation}
+        f^+(V^+_{pk}) \coloneqq
+        \begin{cases}
+            I^+_k = 0 & V^+_{pk} \geq V^+_{\text{high}}, \\
+            I^+_k = k_p(V^+_{\text{high}} - V^+_{pk}) & V^+_{\text{low}} \leq V^+_{pk} < V^+_{\text{high}}, \\
+            I^+_k = I_{\text{max},k} & V^+_{pk} < V^+_{\text{low}}.
+        \end{cases}
+        \label{eq:piecewise_gc}
+    \end{equation}
+    Optimal control formulation using \texttt{aligned} and custom \texttt{\textbackslash argmax}:
+    \begin{equation}
+        \begin{aligned}
+            \min_{\bm{I}_1, \dots, \bm{I}_n} \quad & f_o = \sum_{k=1}^n \left[ |(1 - V^+_{pk}(\bm{I}))| + |V^-_{pk}(\bm{I})| \right] \\
+            \textrm{s.t.} \quad & \max(I^a_k, I^b_k, I^c_k) \leq I_{\text{max},k}, \quad \forall k \in \{1, \dots, n\},
+        \end{aligned}
+        \qquad k^* = \argmax_{k} \Delta V_k.
+    \end{equation}
+\end{frame}
+
+% ===========================================================
+\section{Figures \& Tables}
+
+\subsection{Figures \& Subfigures}
+
+% --- Copy-paste: Single centered figure ---
+\begin{frame}{Single Figure}
+    \begin{figure}[!htb]
+        \centering
+        \includegraphics[width=0.65\textwidth]{images/logo_citcea_upc.png}
+        \caption{Single centered figure loaded from \texttt{images/}.}
+        \label{fig:single_logo}
+    \end{figure}
+\end{frame}
+
+% --- Copy-paste: Side-by-side subfigures ---
+\begin{frame}{Side-by-Side Subfigures}
+    \begin{figure}[!htb]
+        \centering
+        \begin{subfigure}{0.46\textwidth}
+            \centering
+            \includegraphics[height=1.6cm]{images/logo_citcea_upc.png}
+            \caption{CITCEA-UPC research center.}
+            \label{fig:sub_citcea}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}{0.46\textwidth}
+            \centering
+            \includegraphics[height=1.6cm]{images/logo_etseib_upc.png}
+            \caption{ETSEIB-UPC school.}
+            \label{fig:sub_etseib}
+        \end{subfigure}
+        \caption{Side-by-side subfigures comparing two graphics.}
+        \label{fig:subfigures_example}
+    \end{figure}
+\end{frame}
+
+\subsection{Academic \& Styled Tables}
+
+% --- Copy-paste: Booktabs table ---
+\begin{frame}{Clean Academic Table (\texttt{booktabs})}
+    \begin{table}[!htb]
+        \centering \footnotesize
+        \caption{Comparison of dynamic simulation methods.}
+        \begin{tabular}{llcc}
+            \toprule
+            \textbf{Method} & \textbf{Domain} & \textbf{Speed} & \textbf{Accuracy} \\
+            \midrule
+            EMT & Time-domain (ODEs) & Low & High \\
+            Phasor Model (PM) & Quasi-steady algebraic & High & Moderate \\
+            Dynamic Phasors (DP) & Time-varying harmonics & Medium & High \\
+            Small Signal (SS) & Linearized state-space & Very high & Local \\
+            \bottomrule
+        \end{tabular}
+        \label{tab:booktabs_example}
+    \end{table}
+\end{frame}
+
+% --- Copy-paste: Advanced table with multicolumn, diagbox, and cell colors ---
+\begin{frame}{Advanced Styled Table (Colors, \texttt{multicolumn}, \texttt{diagbox})}
+    \begin{table}[!htb]
+        \centering \scriptsize
+        \renewcommand{\arraystretch}{1.3}
+        \caption{Example combining \texttt{\textbackslash backslashbox}, \texttt{\textbackslash multicolumn}, and \texttt{colortbl}.}
+        \begin{tabular}{c|cc|cc}
+            \hline
+            \multirow{2}{*}{\backslashbox{$\underline{Z}_f$}{\textbf{Method}}} & \multicolumn{2}{c|}{\textbf{Proposed Solver}} & \multicolumn{2}{c}{\textbf{Reference Tool}} \\
+            & \textbf{Time (s)} & \textbf{Error (pu)} & \textbf{Time (s)} & \textbf{Error (pu)} \\
+            \hline
+            $j0.05$ & \cellcolor{green!25}0.085 & $6.17 \times 10^{-11}$ & \cellcolor{red!20}3.52 & $19.8 \times 10^{-3}$ \\
+            $j0.002$ & \cellcolor{green!25}0.091 & $8.40 \times 10^{-11}$ & \cellcolor{red!20}13.14 & $0.1 \times 10^{-3}$ \\
+            \rowcolor{gray!15} Average & 0.088 & $7.29 \times 10^{-11}$ & 8.33 & $10.0 \times 10^{-3}$ \\
+            \hline
+        \end{tabular}
+        \label{tab:styled_example}
+    \end{table}
+\end{frame}
+
+% --- Copy-paste: Full-width wrapping table using tabularx ---
+\begin{frame}{Auto-Wrapping Text Table (\texttt{tabularx})}
+    \begin{table}[!htb]
+        \centering \footnotesize
+        \renewcommand{\arraystretch}{1.4}
+        \caption{Comparison using \texttt{tabularx} with auto-wrapping \texttt{X} column.}
+        \begin{tabularx}{\textwidth}{l X l}
+            \hline
+            \textbf{Method} & \textbf{Advantage} & \textbf{Disadvantage} \\
+            \hline\hline
+            Galerkin & Accurate and rigorous across the entire parameter domain & Slow to compute \\
+            PCA + reduction & Fast and practical for high-dimensional grids & Requires sampling \\
+            \hline
+        \end{tabularx}
+        \label{tab:tabularx_example}
+    \end{table}
+\end{frame}
+
+% ===========================================================
+\section{Circuits \& Vector Diagrams}
+
+\subsection{Electrical Circuit (CircuiTikZ)}
+
+% --- Copy-paste: Electrical single-line diagram with CircuiTikZ ---
+\begin{frame}{Electrical Circuit Diagram (\texttt{circuitikz})}
+    \begin{figure}[!htb]
+        \centering
+        \begin{circuitikz}[european]
+            % Left source and converter bus
+            \draw (-2.3,0) to [sdcac, /tikz/circuitikz/bipoles/length=25pt] (-1.4,0);
+            \draw (-1.4,0) to [short, i=$\underline{I}_{c,i}$] (0,0);
+            \draw[line width=0.1cm] (0,0.5) to [short] (0,-0.6);
+            \node at (0,0.8) {$\underline{V}_i$};
+
+            % Shunt impedance to ground
+            \draw (0,-0.4) to [/tikz/circuitikz/bipoles/length=25pt, R, l_=$\underline{Z}_{sh,i}$] (0,-2.0);
+            \draw (-0.2,-2.0) to [short] (0.2,-2.0);
+
+            % Transmission line to bus r
+            \draw (0,0) to [/tikz/circuitikz/bipoles/length=25pt, R, l=$r + jx$] (3.2,0);
+            \draw[line width=0.1cm] (3.2,0.5) to [short] (3.2,-0.6);
+            \node at (3.2,0.8) {$\underline{V}_r$};
+
+            % Right-side grid source
+            \draw (4.4,0) to [short, i_=$\underline{I}_r$] (3.2,0);
+            \draw (4.8,0.4) to [sinusoidal voltage source] (4.8,-0.4);
+        \end{circuitikz}
+        \caption{Generic two-bus grid with a voltage-source converter.}
+        \label{fig:circuit_example}
+    \end{figure}
+\end{frame}
+
+\subsection{Complex-Plane Vector Diagram (TikZ)}
+
+% --- Copy-paste: Complex-plane phasor diagram in TikZ ---
+\begin{frame}{Complex-Plane Phasor Diagram (\texttt{tikzpicture})}
+    \begin{figure}[!htb]
+        \centering
+        \begin{tikzpicture}[scale=0.85]
+            % Axes
+            \draw[->] (-2.8,0) -- (2.8,0) node[right] {$\Re$};
+            \draw[->] (0,-2.5) -- (0,2.5) node[above] {$\Im$};
+
+            % Voltage and current vectors
+            \draw[-{Latex[length=2mm]}, thick, citcea_blue] (0,0) -- (2.0,1.0) node[above right] {$\underline{V}^+_{pk}$};
+            \draw[-{Latex[length=2mm]}, thick, citcea_blue!60] (0,0) -- (0.5,1.0) node[above] {$\underline{V}^-_{pk}$};
+            \draw[-{Latex[length=2mm]}, thick, red!80!black] (0,0) -- (1.0,-2.0) node[below right] {$\underline{I}^+_k$};
+            \draw[-{Latex[length=2mm]}, thick, red!50!black] (0,0) -- (-1.0,0.5) node[above left] {$\underline{I}^-_k$};
+
+            % Angle arcs
+            \draw[-{Latex[length=1.5mm]}] (0.55,0) arc (0:153.44:0.55);
+            \draw[-{Latex[length=1.5mm]}] (0.75,0) arc (0:-63.44:0.75);
+            \node at (0.95,-0.32) {$\alpha^+$};
+            \node at (-0.28,0.75) {$\alpha^-$};
+        \end{tikzpicture}
+        \caption{Positive- and negative-sequence voltages and currents in the complex plane.}
+        \label{fig:phasor_example}
+    \end{figure}
+\end{frame}
+
+% ===========================================================
+\section{Plots (PGFPlots 2D \& 3D)}
+
+\subsection{2D Data Plots}
+
+% --- Copy-paste: Side-by-side 2D PGFPlots (inline CSV shown; swap for {path/to/file.csv} for external data) ---
+\begin{frame}{Side-by-Side 2D Plots (\texttt{pgfplots})}
+    \begin{figure}[!htb]
+        \centering \scriptsize
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \begin{axis}[
+                    width=6.2cm, height=4.2cm,
+                    grid=major,
+                    xlabel={$R_1 / X_1$}, ylabel={$V^+$ (pu)},
+                    title={Positive sequence voltage},
+                    xmin=0, xmax=5, ymin=0.65, ymax=0.90,
+                    legend style={at={(0.97,0.05)}, anchor=south east, draw=none, fill=gray!10}
+                ]
+                    % Replace inline table with {data/my_results.csv} when using external CSV files
+                    \addplot[very thick, black, dashed] table[row sep=\\, col sep=comma, x=x, y=y] {
+                        x,y\\ 0.1,0.70\\ 1.0,0.75\\ 2.0,0.80\\ 3.0,0.83\\ 4.0,0.85\\ 5.0,0.86\\
+                    };
+                    \addplot[very thick, red] table[row sep=\\, col sep=comma, x=x, y=y] {
+                        x,y\\ 0.1,0.69\\ 1.0,0.74\\ 2.0,0.79\\ 3.0,0.82\\ 4.0,0.84\\ 5.0,0.85\\
+                    };
+                    \legend{OPT, GCP}
+                \end{axis}
+            \end{tikzpicture}
+            \caption{Comparison of $V^+$ profiles.}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \begin{axis}[
+                    width=6.2cm, height=4.2cm,
+                    grid=major,
+                    xlabel={$R_1 / X_1$}, ylabel={$V^-$ (pu)},
+                    title={Negative sequence voltage},
+                    xmin=0, xmax=5, ymin=0.05, ymax=0.35,
+                    legend style={at={(0.97,0.95)}, anchor=north east, draw=none, fill=gray!10}
+                ]
+                    \addplot[very thick, black, dashed] table[row sep=\\, col sep=comma, x=x, y=y] {
+                        x,y\\ 0.1,0.30\\ 1.0,0.24\\ 2.0,0.19\\ 3.0,0.15\\ 4.0,0.12\\ 5.0,0.10\\
+                    };
+                    \addplot[very thick, citcea_blue] table[row sep=\\, col sep=comma, x=x, y=y] {
+                        x,y\\ 0.1,0.32\\ 1.0,0.27\\ 2.0,0.22\\ 3.0,0.18\\ 4.0,0.15\\ 5.0,0.13\\
+                    };
+                    \legend{OPT, GC}
+                \end{axis}
+            \end{tikzpicture}
+            \caption{Comparison of $V^-$ profiles.}
+        \end{subfigure}
+        \caption{Side-by-side 2D plots using \texttt{pgfplots}.}
+        \label{fig:pgfplots_2d}
+    \end{figure}
+\end{frame}
+
+\subsection{Analytical 2D \& 3D Surface Plots}
+
+% --- Copy-paste: Analytical 2D curve + 3D surface plot with colorbar ---
+\begin{frame}{Analytical 2D Curve and 3D Surface Plot}
+    \begin{figure}[!htb]
+        \centering \scriptsize
+        \begin{subfigure}{0.40\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \begin{axis}[
+                    width=5.2cm, height=4.4cm,
+                    xlabel={$p_1$}, ylabel={$x$},
+                    grid=both,
+                    grid style={line width=.1pt, draw=gray!10},
+                    major grid style={line width=.2pt, draw=gray!50},
+                    xmin=0, xmax=4
+                ]
+                    \addplot[very thick, citcea_blue, domain=0:4, samples=100]
+                        {0.03 * (0.5 * x^2 + 0.3 * x) + 0.8};
+                \end{axis}
+            \end{tikzpicture}
+            \caption{One-parameter curve.}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}{0.56\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \begin{axis}[
+                    width=6.4cm, height=4.6cm,
+                    view={45}{30},
+                    colorbar,
+                    colormap/viridis,
+                    xlabel={$p_2$}, ylabel={$p_1$}, zlabel={$x$},
+                    grid=both
+                ]
+                    \addplot3[surf, domain=0:4, domain y=0:4, samples=15, samples y=15]
+                        {0.03 * (0.5 * y^2 + 0.3 * y + 0.1 * x^2 + 0.05 * x) + 0.8};
+                \end{axis}
+            \end{tikzpicture}
+            \caption{Two-parameter surface.}
+        \end{subfigure}
+        \caption{Parametric state representation in 2D and 3D.}
+        \label{fig:pgfplots_3d}
+    \end{figure}
+\end{frame}
+
+% ===========================================================
+\section{Code, Pseudocode \& Directory Trees}
+
+% --- Copy-paste: ALWAYS add [fragile] to frames containing lstlisting ---
+\begin{frame}[fragile]{Code Listing and Directory Tree}
+    \begin{columns}[T]
+        \begin{column}{0.56\textwidth}
+            \textbf{Python listing} (note \texttt{[fragile]} on frame):
+\begin{lstlisting}[frame=single]
+import numpy as np
+
+def newton_raphson(f, J, x0, tol=1e-8):
+    """Solve f(x) = 0 iteratively."""
+    x = x0.copy()
+    while np.linalg.norm(f(x)) > tol:
+        dx = np.linalg.solve(J(x), -f(x))
+        x += dx
+    return x
+\end{lstlisting}
+        \end{column}
+        \begin{column}{0.40\textwidth}
+            \textbf{Project tree} (\texttt{dirtree}):
+            \vspace{0.2cm}
+            \scriptsize
+            \dirtree{%
+                .1 citcea\_slides/.
+                .2 main.tex.
+                .2 preamble.sty.
+                .2 bib.bib.
+                .2 images/.
+                .2 docs/.
+                .2 paper\_references/.
+                .2 examples/.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- Copy-paste: Algorithmicx pseudocode ---
+\begin{frame}{Algorithm Pseudocode (\texttt{algpseudocode})}
+    \begin{block}{Hybrid Power Flow with Converter Saturation}
+        \footnotesize
+        \begin{algorithmic}[1]
+            \State Initialize admittance matrix $\bm{Y}$, voltages $\bm{V}^{(0)}$, and bus types
+            \While{$\max(|\bm{\Delta f}_P|, |\bm{\Delta f}_Q|, |\bm{\Delta f}_{I^2}|) > \varepsilon$}
+                \State Evaluate mismatches $\bm{\Delta f}$ and Jacobian $\bm{J}$
+                \State Update $[\bm{\Delta \theta}, \bm{\Delta \nu}]^T \gets -\bm{J}^{-1}\bm{\Delta f}$
+                \For{each converter bus $k$}
+                    \If{$|\underline{I}_{c,k}| > I_{\text{max},k}$}
+                        \State Switch bus $k$ to saturated state (PSS / FSS)
+                    \EndIf
+                \EndFor
+            \EndWhile
+        \end{algorithmic}
+    \end{block}
+\end{frame}
+
+% ===========================================================
+\begin{frame}[allowframebreaks]{References}
+    \printbibliography
+\end{frame}
+
+% --- Closing slide ---
+\begin{frame}[plain]
+    \hspace*{-1.0cm}\parbox[t]{\textwidth}{%
+        \titlepage
+    }
+\end{frame}
+
+\end{document}

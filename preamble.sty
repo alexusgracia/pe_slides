@@ -1,0 +1,153 @@
+\usetheme[width=2cm]{PaloAlto}
+
+% --- Encoding & typography ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[catalan]{babel}
+\usepackage{textcomp}
+\usepackage{ragged2e}
+\usepackage{pifont}
+\usepackage{verbatim}
+\usepackage{enumerate}
+
+% --- Math & units ---
+\usepackage{mathtools} % loads amsmath
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{steinmetz}
+\usepackage{siunitx}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+% --- Tables ---
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{diagbox}
+\usepackage{threeparttable}
+\usepackage{colortbl}
+
+% --- Figures & graphics ---
+\usepackage{graphicx}
+\graphicspath{{./}{../}{images/}{../images/}{images/impro/}{../images/impro/}}
+\usepackage{epstopdf}
+\usepackage{placeins}
+\usepackage[compatibility=false, font=footnotesize]{caption}
+\usepackage{subcaption}
+\usepackage{import}
+\usepackage{xifthen}
+\usepackage{pdfpages}
+\usepackage{transparent}
+\usepackage{svg}
+
+\newcommand{\incfig}[1]{%
+    \def\svgwidth{\columnwidth}
+    \import{./images/}{#1.pdf_tex}
+}
+
+% --- TikZ, CircuiTikZ & PGFPlots ---
+\usepackage{tikz}
+\usetikzlibrary{arrows, arrows.meta, shapes, positioning, fit, backgrounds, decorations.markings, decorations.pathmorphing, babel}
+\usepackage[RPvoltages]{circuitikz}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.16}
+
+% --- Code, pseudocode & directory trees ---
+\usepackage{listings}
+\usepackage{algpseudocode}
+\usepackage{dirtree}
+
+% --- Colors ---
+\usepackage{xcolor}
+\definecolor{citcea_blue}{RGB}{0, 71, 171}
+\definecolor{upc_blue}{RGB}{0, 123, 192}
+\definecolor{maroon}{cmyk}{0, 0.87, 0.68, 0.32}
+\definecolor{halfgray}{gray}{0.55}
+\definecolor{dimgray_impro}{RGB}{162, 159, 159}
+\definecolor{bg_groga}{HTML}{F4E500}
+\definecolor{bg_fosca}{HTML}{372D35}
+\definecolor{bg_vermella}{HTML}{E32322}
+\definecolor{ex_cian}{HTML}{0CC0DF}
+\definecolor{ex_lila}{HTML}{5E17EB}
+\definecolor{ex_porpra}{HTML}{6D398B}
+\definecolor{ex_verd}{HTML}{597639}
+\definecolor{ex_gris}{HTML}{545454}
+\definecolor{taronja_impro}{RGB}{255, 165, 0}
+\definecolor{ipython_frame}{RGB}{207, 207, 207}
+\definecolor{ipython_bg}{RGB}{247, 247, 247}
+\definecolor{ipython_red}{RGB}{186, 33, 33}
+\definecolor{ipython_green}{RGB}{0, 128, 0}
+\definecolor{ipython_cyan}{RGB}{64, 128, 128}
+\definecolor{ipython_purple}{RGB}{170, 34, 255}
+
+% --- Beamer FIB / Dept. CS - UPC customization ---
+\setbeamercolor{logo}{bg=white}
+\usecolortheme[named=citcea_blue]{structure}
+\setbeamertemplate{caption}[numbered]
+\setbeamersize{text margin left=0.55cm, text margin right=0.55cm}
+
+\makeatletter
+\beamer@headheight=1.5\baselineskip
+\makeatother
+
+\logo{%
+    \includegraphics[width=1.84cm,height=0.50cm,keepaspectratio]{images/logo_fib_upc.png}%
+}
+
+% Compact sidebar typography so 11 sections fit cleanly above the page counter
+\setbeamerfont{title in sidebar}{size=\scriptsize,series=\bfseries}
+\setbeamerfont{author in sidebar}{size=\tiny}
+\setbeamerfont{section in sidebar}{size=\tiny}
+\setbeamerfont{subsection in sidebar}{size=\tiny}
+
+% Helper for dimmed items in progressive step overlays
+\newcommand{\dimstep}[2]{\color<#1->{halfgray}#2}
+
+\setbeamertemplate{section in toc}{\hspace*{1em}\inserttocsection}
+\setbeamertemplate{subsection in toc}{\hspace*{2em}\inserttocsubsection}
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamertemplate{subsection in toc}
+{\leavevmode\leftskip=2em\rlap{\hskip-2em$\quad$\inserttocsectionnumber.\inserttocsubsectionnumber}$\quad$\inserttocsubsection\par}
+
+\addtobeamertemplate{footline}{%
+    \usebeamercolor[fg]{author in sidebar}
+    \vskip-1cm\hskip10pt
+    \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+\newlength\secinsidebarindent
+\setlength\secinsidebarindent{10pt}
+
+\setbeamertemplate{itemize item}{\scriptsize\raise1.25pt\hbox{\donotcoloroutermaths$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\tiny\raise1.5pt\hbox{\donotcoloroutermaths$\blacktriangleright$}}
+\setbeamertemplate{itemize subsubitem}{\tiny\raise1.5pt\hbox{\donotcoloroutermaths$\blacktriangleright$}}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\insertenumlabel.\insertsubenumlabel}
+\setbeamertemplate{enumerate subsubitem}{\insertenumlabel.\insertsubenumlabel.\insertsubsubenumlabel}
+\setbeamertemplate{enumerate mini template}{\insertenumlabel}
+
+% --- Code listing style (Python) ---
+\lstset{%
+    language=Python,
+    basicstyle=\tiny,
+    keywordstyle=\color{ipython_green}\bfseries,
+    numbers=left,
+    stepnumber=1,
+    showstringspaces=false,
+    tabsize=4,
+    breaklines=true,
+    breakatwhitespace=false,
+    xleftmargin=12pt,
+    commentstyle=\color{ipython_cyan}\ttfamily,
+    stringstyle=\color{ipython_red}\ttfamily,
+    rulecolor=\color{ipython_frame},
+}
+
+% --- Bibliography ---
+\usepackage{csquotes}
+\usepackage[style=ieee]{biblatex}
+\IfFileExists{../bib.bib}{\addbibresource{../bib.bib}}{\addbibresource{bib.bib}}

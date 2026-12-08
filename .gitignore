@@ -1,0 +1,34 @@
+# Fitxers auxiliars de LaTeX / Beamer / BibLaTeX / latexmk
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex*
+*.toc
+*.vrb
+*.xdv
+*-converted-to.pdf
+svg-inkscape/
+
+# Presentació PowerPoint d'origen
+Seminari IMPRO.pptx
+
+# Sistema operatiu, editors i temporals
+.DS_Store
+Thumbs.db
+*~
+*.swp
+~$*
+.vscode/
+.idea/
+__pycache__/
